@@ -48,7 +48,6 @@ steps:
       - ${_REGION}
       - --platform
       - managed
-      - --allow-unauthenticated
       - --port
       - ${_PORT}
       - --cpu
@@ -60,6 +59,8 @@ steps:
       - --max-instances
       - '5'
       - --quiet
+      - --no-allow-unauthenticated 
+      - --iap
 
 images:
   - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/${_SERVICE}:${SHORT_SHA}
